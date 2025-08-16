@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Full‑Stack Web Developer Course | EN + HI</title>
+  <meta name="description" content="Zero to Full‑Stack in 12 weeks. Live + Recorded, Projects, Mentorship, Placement Assist. Simple English + Hindi." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- AOS (Animate on Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #121621;
+      --muted: #9aa4b2;
+      --primary: #00e6ff;
+      --accent: #ffd54a;
+      --text: #e8eef7;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif; line-height: 1.55; }
+    a { color: var(--primary); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(1.2) blur(6px); background: rgba(11,13,18,0.7); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; gap: 10px; align-items: center; font-weight: 800; letter-spacing: .2px; }
+    .brand .dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #7af7ff); box-shadow: 0 0 18px rgba(0,230,255,.7); }
+    .nav a { color: var(--text); opacity: .9; }
+    .nav-links { display: none; gap: 18px; }
+    .cta { background: var(--accent); color: #1a1400; font-weight: 800; padding: 10px 16px; border-radius: 999px; box-shadow: 0 8px 24px rgba(255,213,74,.2); }
+
+    @media (min-width: 800px){ .nav-links{ display: flex; } }
+
+    /* Hero */
+    .hero { position: relative; padding: 72px 0 48px; overflow: hidden; }
+    .glow { position: absolute; inset: -20% -10% auto auto; width: 680px; height: 680px; background: radial-gradient(closest-side, rgba(0,230,255,.22), transparent 70%); filter: blur(10px); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 26px; align-items: center; }
+    .h1 { font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; line-height: 1.15; }
+    .h1 span { color: var(--primary); text-shadow: 0 0 24px rgba(0,230,255,.35); }
+    .sub { color: var(--muted); margin: 10px 0 18px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 18px; }
+    .badge { background: #0f2442; border: 1px solid rgba(0,230,255,.35); padding: 6px 10px; border-radius: 999px; font-size: .9rem; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .btn { border: 0; cursor: pointer; border-radius: 12px; padding: 14px 18px; font-weight: 800; }
+    .btn-primary { background: var(--accent); color: #191204; }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,.15); }
+    .trust { display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: .95rem; }
+    .hero-card { background: var(--card); border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 18px; }
+    .card-title { font-weight: 700; margin-bottom: 10px; }
+    .mini-list { display: grid; gap: 10px; }
+    .mini-list li { display: flex; gap: 10px; align-items: flex-start; }
+
+    @media (max-width: 900px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    h2.section-title { text-align: center; font-size: clamp(1.4rem, 3vw, 2rem); margin: 0 0 16px; }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 26px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 860px){ .grid-3{ grid-template-columns: 1fr; } .grid-2{ grid-template-columns: 1fr; } }
+
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 20px; }
+    .card h3 { margin: 0 0 10px; }
+    .muted { color: var(--muted); }
+
+    /* List ticks */
+    .tick { display: flex; gap: 10px; }
+    .tick:before { content: "✔"; color: var(--success); }
+
+    /* Instructor */
+    .instructor { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: center; }
+    .instructor img { border-radius: 14px; height: 220px; object-fit: cover; }
+    @media (max-width: 700px){ .instructor{ grid-template-columns: 1fr; } .instructor img{ height: 200px; } }
+    .chip-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 12px; }
+    .chip { background: #162033; border: 1px solid rgba(0,230,255,.2); padding: 6px 10px; border-radius: 999px; font-size: .9rem; }
+
+    /* Pricing */
+    .price { font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .strike { color: #9aa4b2; text-decoration: line-through; font-weight: 600; }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar { position: sticky; bottom: 0; z-index: 40; background: rgba(18,22,33,.9); backdrop-filter: blur(6px); border-top: 1px solid rgba(255,255,255,.06); }
+    .sticky-wrap { display: flex; gap: 14px; align-items: center; justify-content: space-between; padding: 10px 0; }
+
+    /* Footer */
+    footer { padding: 32px 0; border-top: 1px solid rgba(255,255,255,.06); color: var(--muted); }
+
+    /* Simple utility */
+    .center { text-align: center; }
+    .mt-8 { margin-top: 8px; } .mt-12{ margin-top: 12px; } .mt-16{ margin-top: 16px; }
+    .mb-0 { margin-bottom: 0; }
+    .btn-wide{ padding: 14px 22px; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span><a href="#top">DevLaunch</a></div>
+      <nav class="nav-links">
+        <a href="#curriculum">Curriculum</a>
+        <a href="#projects">Projects</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="cta" href="#enroll">Enroll Now</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="glow"></div>
+    <div class="container hero-grid">
+      <div>
+        <h1 class="h1" data-aos="fade-up">From <span>Zero</span> → Job‑Ready Web Developer in 12 Weeks</h1>
+        <p class="sub" data-aos="fade-up" data-aos-delay="100">Simple English + Hindi guidance • Live + Recorded • Real Projects • 1:1 Mentorship • Placement Assist</p>
+        <div class="badges" data-aos="fade-up" data-aos-delay="150">
+          <div class="badge">Beginner Friendly</div>
+          <div class="badge">Full‑Stack: HTML • CSS • JS • React • Node • MongoDB</div>
+          <div class="badge">Lifetime Access + Updates</div>
+        </div>
+        <div class="cta-row" data-aos="fade-up" data-aos-delay="200">
+          <a class="btn btn-primary" href="#enroll">Enroll Now</a>
+          <a class="btn btn-ghost" href="#curriculum">See Syllabus</a>
+          <span class="trust">⭐ 4.8/5 (1,200+ learners)</span>
+        </div>
+      </div>
+      <div class="hero-card" data-aos="zoom-in">
+        <div class="card-title">Next Batch</div>
+        <ul class="mini-list">
+          <li class="tick">Start Date: <strong>1 Sept 2025</strong> (Mon/Wed/Fri – 7pm IST)</li>
+          <li class="tick">Language: <strong>Simple English + Hindi</strong></li>
+          <li class="tick">Mode: <strong>Online Live + Recordings</strong></li>
+          <li class="tick">Refund: <strong>7‑Day No‑Questions‑Asked</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Join -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Why Join this Course? / क्यों करें ये कोर्स?</h2>
+      <p class="section-sub">No experience needed. हम step‑by‑step सिखाएँगे – basics से लेकर job‑ready portfolio तक.</p>
+      <div class="grid-3">
+        <div class="card" data-aos="fade-up">
+          <h3>Zero → Hero Path</h3>
+          <p class="muted">HTML/CSS/JS basics से शुरू करके React, Node, MongoDB तक। Clear roadmap + doubt support.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="80">
+          <h3>Projects that Matter</h3>
+          <p class="muted">5 mini + 3 major projects. Deploy on Netlify/Vercel/Render with GitHub links for resume.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="140">
+          <h3>Career Support</h3>
+          <p class="muted">Resume/LinkedIn polish, mock interviews, freelancing starter kit, referrals where possible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curriculum -->
+  <section id="curriculum">
+    <div class="container">
+      <h2 class="section-title">Curriculum / Syllabus</h2>
+      <p class="section-sub">12‑week plan (flexible): हर हफ्ते छोटे goals + practical tasks.</p>
+      <div class="grid-3">
+        <div class="card" data-aos="fade-up">
+          <h3>Weeks 1‑2 • Web Basics</h3>
+          <ul class="muted">
+            <li class="tick">HTML5: structure, forms, accessibility</li>
+            <li class="tick">CSS3: flex/grid, responsive, animations</li>
+            <li class="tick">Tools: VS Code, Emmet, DevTools, Git basics</li>
+          </ul>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="80">
+          <h3>Weeks 3‑4 • JavaScript Core</h3>
+          <ul class="muted">
+            <li class="tick">ES6+: arrays, objects, functions</li>
+            <li class="tick">DOM, events, fetch, async/await</li>
+            <li class="tick">Mini apps: Todo, Weather, Quiz</li>
+          </ul>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="140">
+          <h3>Weeks 5‑6 • React</h3>
+          <ul class="muted">
+            <li class="tick">Components, props, state, hooks</li>
+            <li class="tick">Routing, forms, validation</li>
+            <li class="tick">Project: Dashboard / E‑commerce UI</li>
+          </ul>
+        </div>
+        <div class="card" data-aos="fade-up">
+          <h3>Weeks 7‑8 • Backend</h3>
+          <ul class="muted">
+            <li class="tick">Node.js, Express, REST APIs</li>
+            <li class="tick">Auth (JWT), security basics, Postman</li>
+            <li class="tick">MongoDB + Mongoose (CRUD)</li>
+          </ul>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="80">
+          <h3>Weeks 9‑10 • DevOps + Deploy</h3>
+          <ul class="muted">
+            <li class="tick">Git/GitHub workflow, CI basics</li>
+            <li class="tick">Vercel/Netlify/Render deploy</li>
+            <li class="tick">Perf, SEO, accessibility pass</li>
+          </ul>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="140">
+          <h3>Weeks 11‑12 • Capstone</h3>
+          <ul class="muted">
+            <li class="tick">End‑to‑end full‑stack project</li>
+            <li class="tick">Code review + presentation</li>
+            <li class="tick">Portfolio polish + README</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instructor -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Meet Your Instructor / आपका मेंटर</h2>
+      <div class="card instructor" data-aos="fade-up">
+      
+          <h3 class="mb-0">Kishan makwana</h3>
+          <p class="muted mt-8">Full‑Stack Developer • 5+ yrs • React, Node, MongoDB • Trained 300+ learners • Worked with startups & global clients.</p>
+          <div class="chip-row">
+            <span class="chip">Live Mentorship</span>
+            <span class="chip">Code Reviews</span>
+            <span class="chip">Placement Assist</span>
+          </div>
+          <p class="mt-12">Hi! Main aapko step‑by‑step sikhaunga: projects, assignments, aur interview prep ke saath—taaki aap real‑world ready ho jao.</p>
+          <div class="chip-row">
+            <a class="chip" href="#" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="chip" href="#" target="_blank" rel="noopener">GitHub</a>
+            <a class="chip" href="#" target="_blank" rel="noopener">Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Build These Projects / जो Projects बनेंगे</h2>
+      <p class="section-sub">Deployed with live URLs + GitHub links.</p>
+      <div class="grid-3">
+        <div class="card" data-aos="fade-up">
+          <h3>1) Weather App (JS + API)</h3>
+          <p class="muted">Fetch API, error handling, responsive UI.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="80">
+          <h3>2) Todo + Auth (React)</h3>
+          <p class="muted">Hooks, context, local storage; clean components.</p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="140">
+          <h3>3) MERN Dashboard</h3>
+          <p class="muted">JWT auth, CRUD APIs, charts, deploy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="section-title">Pricing / फीस</h2>
+      <p class="section-sub">Limited seats. EMI available.</p>
+      <div class="grid-3">
+        <div class="card" data-aos="fade-up">
+          <h3>Standard</h3>
+          <p class="muted">Live + Recorded • Doubt Support • 2 Project Reviews</p>
+          <p class="price">₹4,999 <span class="strike">₹9,999</span></p>
+          <a class="btn btn-primary btn-wide" href="#enroll">Enroll Standard</a>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="80">
+          <h3>Pro (Mentorship)</h3>
+          <p class="muted">+ Weekly 1:1 (30 mins) • Resume/LinkedIn • Mock Interview</p>
+          <p class="price">₹7,999 <span class="strike">₹14,999</span></p>
+          <a class="btn btn-primary btn-wide" href="#enroll">Enroll Pro</a>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="140">
+          <h3>Elite (Placement Focus)</h3>
+          <p class="muted">+ Capstone Mentorship • 6‑month assist • Extra reviews</p>
+          <p class="price">₹11,999 <span class="strike">₹19,999</span></p>
+          <a class="btn btn-primary btn-wide" href="#enroll">Enroll Elite</a>
+        </div>
+      </div>
+      <p class="center mt-12 muted">EMI: from ₹999/month • GST Invoice available</p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Success Stories / Students बोलते हैं</h2>
+      <div class="grid-3">
+        <div class="card" data-aos="fade-up">
+          <p class="muted">“0 se 3 months me Junior Dev job mil gayi. Portfolio + mock interview ne kaafi help ki.”</p>
+          <strong>— Aisha (₹4.2 LPA)</strong>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="80">
+          <p class="muted">“First month me 2 freelance clients aaye. Pricing guide + proposal templates best!”</p>
+          <strong>— Rohan (₹35k/month)</strong>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="140">
+          <p class="muted">“React + Node clear hua. Capstone deploy karke confidence aa gaya.”</p>
+          <strong>— Meera</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">FAQ</h2>
+      <div class="grid-2">
+        <div class="card" data-aos="fade-up">
+          <h3>Do I need prior experience?</h3>
+          <p class="muted">No. Beginner friendly hai. Basics se start karte hain.</p>
+        </div>
+        <div class="card" data-aos="fade-up">
+          <h3>Classes kab hongi?</h3>
+          <p class="muted">Mon/Wed/Fri – 7pm IST (recordings available 24×7).</p>
+        </div>
+        <div class="card" data-aos="fade-up">
+          <h3>Certificate milega?</h3>
+          <p class="muted">Yes, completion certificate milta hai.</p>
+        </div>
+        <div class="card" data-aos="fade-up">
+          <h3>Placement guarantee?</h3>
+          <p class="muted">Guarantee nahi, but portfolio, referrals, mock interviews aur guidance milta hai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enroll / Contact -->
+  <section id="enroll">
+    <div class="container">
+      <div class="card" data-aos="zoom-in">
+        <h2 class="section-title mb-0">Ready to Start? / शुरू करें!</h2>
+        <p class="section-sub">Seat le lijiye – bonuses aaj activate honge. Refund window: 7 days.</p>
+        <div class="center mt-16">
+          <a class="btn btn-primary btn-wide" href="#" id="checkoutBtn">Go to Checkout</a>
+          <a class="btn btn-ghost btn-wide" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+        <p class="center muted mt-12">Support: help@yourdomain.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky bottom bar -->
+  <div class="sticky-bar">
+    <div class="container sticky-wrap">
+      <div>
+        <strong>Join the 12‑Week Full‑Stack Bootcamp</strong>
+        <div class="muted">Next batch: 1 Sept 2025 • Limited seats</div>
+      </div>
+      <a class="btn btn-primary" href="#enroll">Enroll Now</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container center">
+      <small>© <span id="yr"></span> DevLaunch • All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- AOS + minimal JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true });
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    document.getElementById('checkoutBtn').addEventListener('click', function(e){
+      e.preventDefault();
+      // Replace with your real checkout URL
+      window.location.href = 'https://your-checkout-link.com';
+    });
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({ behavior:'smooth', block:'start' }); }
+      });
+    });
+  </script>
+
+  <!-- Structured Data (Course) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Full‑Stack Web Developer (EN+HI)",
+    "description": "Zero to job‑ready in 12 weeks with projects, mentorship, and placement assistance.",
+    "provider": {"@type": "Organization", "name": "DevLaunch", "sameAs": "https://yourdomain.com"}
+  }
+  </script>
+</body>
+</html>
